@@ -392,3 +392,27 @@ function powerpack_elements_lite_get_enabled_extensions() {
 function powerpack_elements_lite_get_elementor() {
 	return \Elementor\Plugin::$instance;
 }
+
+/**
+ * Whether a Site Builder header renders on the current request.
+ *
+ * @since 3.2.0
+ * @return bool
+ */
+function powerpack_elements_lite_header_enabled() {
+	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$header );
+
+	return apply_filters( 'powerpack_elements_lite_header_enabled', $status );
+}
+
+/**
+ * Whether a Site Builder footer renders on the current request.
+ *
+ * @since 3.2.0
+ * @return bool
+ */
+function powerpack_elements_lite_footer_enabled() {
+	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$footer );
+
+	return apply_filters( 'powerpack_elements_lite_footer_enabled', $status );
+}

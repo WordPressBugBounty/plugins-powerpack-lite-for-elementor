@@ -40,9 +40,14 @@ function powerpack_elements_lite_uninstall_option_keys() {
 		// Integration credentials.
 		'pp_instagram_access_token',
 
+		// Site Builder. The templates are content and stay.
+		'pp_site_builder_index',
+		'pp_site_builder_dismissed_notices',
+
 		// Internal state.
 		'pp_override_ms',
 		'pp_delete_data_on_uninstall',
+		'pp_display_conditions_plain_text_backfill',
 		'pp_plugin_activated',
 		'pp_install_date',
 
@@ -75,6 +80,8 @@ function powerpack_elements_lite_uninstall_user_meta_keys() {
  */
 function powerpack_elements_lite_uninstall_site() {
 	global $wpdb;
+
+	wp_clear_scheduled_hook( 'pp_display_conditions_plain_text_backfill' );
 
 	foreach ( powerpack_elements_lite_uninstall_option_keys() as $key ) {
 		delete_option( $key );

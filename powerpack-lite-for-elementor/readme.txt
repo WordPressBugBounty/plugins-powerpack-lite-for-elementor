@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, elementor templates, form 
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.4
+Stable tag: 3.2.0
 
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -21,6 +21,9 @@ Head over to [PowerPack Addons](https://powerpackelements.com/?utm_medium=powerp
 
 - **UNIQUE ELEMENTOR WIDGETS**
 PowerPack includes a range of advanced elementor widgets that open a whole new way of designing possibilities.
+
+- **[SITE BUILDER](https://powerpackelements.com/elementor-widgets/site-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link)**
+Build custom headers and footers with Elementor, even with the free version of Elementor, and choose where each one shows with display rules. PowerPack Pro adds WooCommerce Single Product and Shop templates.
 
 - **READY FOR ELEMENTOR 4**
 Tested with Elementor 4 (V4) and its Atomic editor, with Dynamic Tags support for dynamic content.
@@ -89,6 +92,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 41. [**Marquee**](https://powerpackelements.com/elementor-widgets/marquee/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create eye-catching scrolling marquees with text, images, or icons. Customize speed, direction, gap, and pause-on-hover behavior to highlight announcements, logos, or featured content.
 42. [**Slide Menu**](https://powerpackelements.com/elementor-widgets/slide-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Turn any WordPress menu into a multi-level navigation where sub-menus slide in as panels or expand as an accordion. Ideal for mobile and off-canvas navigation.
 43. [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display your events in a month calendar. Add each event with its own time, speaker, location, image and description, and show the details in a popup on click.
+44. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create urgency for a sale, launch or event with a timer that counts down to a fixed date. When it ends, hide it, show a message or redirect visitors.
 
 ## CREATIVE EXTENSIONS - FREE
 
@@ -112,7 +116,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 
 **PowerPack Pro includes all the above-mentioned Elementor widgets and the following premium addons for elementor...**
 
-1. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Create urgency on your site or set up a “Coming Soon” page
+1. [**Evergreen Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Give each visitor their own countdown that can restart, or count down to an ACF date field or a WooCommerce sale
 2. [**Popup Box**](https://powerpackelements.com/elementor-widgets/popup-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Show custom content, image, video, form, saved template in popup box with various trigger options – auto-load, on-click and exit intent
 3. [**Page Navigation**](https://powerpackelements.com/elementor-widgets/one-page-navigation/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – With this you can  create impressive one-page websites
 4. [**Image Gallery**](https://powerpackelements.com/elementor-widgets/image-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Create spectacular galleries on your website with filters and various options
@@ -147,7 +151,17 @@ PowerPack template library includes 150+ ready-to-use section blocks. All block 
 
 https://www.youtube.com/watch?v=IoSvG1-0f4M&t=1s
 
-### WOOCOMMERCE WIDGETS - PRO 
+### SITE BUILDER FOR ELEMENTOR - FREE & PRO
+**Design your site's headers, footers and WooCommerce pages with Elementor, even with the free version of Elementor.**
+
+Build templates with Elementor and choose exactly where each one shows from the [Site Builder](https://powerpackelements.com/elementor-widgets/site-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) screen in the PowerPack menu. Display rules let you show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions.
+
+- **Header & Footer Builder - FREE** - Create custom headers and footers, with a sticky header option and a Skip to content link for keyboard users. Works with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes.
+- **[WooCommerce Builder](https://powerpackelements.com/woocommerce-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - PRO** - Design WooCommerce Single Product and Product Archive (Shop) templates with PowerPack's Woo widgets.
+
+Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo. Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers.
+
+### WOOCOMMERCE WIDGETS - PRO
 **Get special WooCommerce widgets for Elementor with premium version of PowerPack**
 
 1. [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Multiple layout and styling options to create WooCommerce Product Grid and Carousel layouts for your e-commerce websites 
@@ -176,18 +190,9 @@ With PowerPack Display Conditions, you can control how your Elementor content ap
 
 https://www.youtube.com/watch?v=blCGxZujnJg
 
-- **HEADER FOOTER BUILDER**
-PowerPack addon includes a unique Header & Footer extension that allows you to create a custom Header and Footer layout. If you are using the free version of Elementor, the PowerPack Header Footer extension could be a great fit for your website.
-[Watch Demo](https://powerpackelements.com/elementor-widgets/header-footer-builder-elementor/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)
-
 - **[MAGIC WAND FEATURE](https://powerpackelements.com/elementor-widgets/cross-domain-copy-paste/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)** Cross-Domain Copy Paste for Elementor: Get rid of all the repetitive & time-consuming processes requires in website design. With PowerPack's magical cross-domain copy-paste feature, you can copy content from one website to another in just four simple steps.
 
 https://www.youtube.com/watch?v=0vy63aKyH68
-
-- **[WOOCOMMERCE BUILDER FOR ELEMENTOR](https://powerpackelements.com/woocommerce-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)**
-The most flexible and easiest way to build an online store is with WooCommerce and Elementor. PowerPack WooCommerce builder includes a wide range of Woo Widgets that lets you design WooCommerce Single Product and Archive Page Templates. Easily!
-
-https://www.youtube.com/watch?v=-VPXg2L1sew&feature=youtu.be
 
 - **[BACKGROUND EFFECTS](https://powerpackelements.com/elementor-widgets/background-effects/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)** 
 Add stylish & animated backgrounds to your website.
@@ -278,6 +283,45 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 3.2.0 - November 12, 2026 =
+*	New: Site Builder - Build headers and footers with Elementor and choose where each one shows, from the new Site Builder screen in the PowerPack menu
+*	New: Site Builder - Display rules: show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions
+*	New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
+*	New: Site Builder - Headers and footers work with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes
+*	New: Site Builder - Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo
+*	New: Countdown Timer widget - Count down to a fixed date and time, then hide the timer, show a message or redirect to a URL. Evergreen timers and ACF or WooCommerce sale dates remain in PowerPack Pro
+*	Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
+*	Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
+*	Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme
+*	Enhancement: Elements - The Activate and Deactivate buttons now name the widgets they act on (Used, Unused or Shown), and the WooCommerce categories are listed last
+*	Enhancement: Image Comparison - Holding Shift with the arrow keys now moves the divider in steps of 10%
+*	Enhancement: Info Box Carousel - Added Offset Sides and Offset Width options, so the neighbouring items can peek in at either edge of the carousel, as in Elementor's carousels
+*	Enhancement: Instagram Feed - Images below the first row are now lazy loaded and decoded asynchronously, so a large feed no longer downloads every image before the page settles
+*	Enhancement: Instagram Feed - Caption vertical alignment, horizontal alignment and text alignment can now be set separately for each device
+*	Enhancement: Instagram Feed - When the feed cannot be loaded, the editor now shows the reason Instagram gave, such as an expired access token, instead of only a generic message
+*	Enhancement: Posts - Added Pause on Interaction option for the carousel
+*	Enhancement: Progress Bar - The bar and percentage now render at their real values on the server, so they stay correct without JavaScript, in print and in reader modes
+*	Enhancement: Updated bundled libraries: FullCalendar to v6.1.22 and Chart.js to v4.6.1
+*	Fix: PowerPack settings - The Light and Midnight admin colour schemes used the wrong accent colour
+*	Fix: Elements - Clicking a category in the sidebar highlighted the category above it
+*	Fix: Image Comparison - On RTL sites the divider was placed on the wrong side and moved in the opposite direction of the pointer and the arrow keys
+*	Fix: Instagram Feed - An expired or invalid access token made every uncached page view wait on a blocking request to Instagram that could take up to a minute. Failed lookups are now remembered for five minutes and the request times out after ten seconds
+*	Fix: Instagram Feed - Two widgets using different access tokens shared a single cache entry, so both showed photos from whichever account was loaded first
+*	Fix: Instagram Feed - Dynamic tags set on Instagram Profile URL, Link Title and Caption Length were ignored on the frontend
+*	Fix: Instagram Feed - Removed the Image Resolution option, which had no effect. The Instagram Graph API returns a single image URL per post with no size variants
+*	Fix: Posts - The carousel arrows and dots were announced in English on translated sites
+*	Fix: Posts - With several Posts widgets on one page, Load More could act on the wrong widget
+*	Fix: Progress Bar - Circle and Half Circle did not animate at all when Display Percentage was switched off
+*	Fix: Progress Bar - Speed only changed how fast the percentage counted, leaving the bar itself at a fixed one second
+*	Fix: Progress Bar - The bar replayed its animation every time it was scrolled back into view
+*	Fix: Team Member - Link and Social Link fields on a newly added widget no longer default to "#", which produced links that went nowhere
+*	Fix: Team Member, Team Member Carousel - Icons Gap spacing was applied to the wrong side in RTL layouts
+*	Fix: WPForms - With the modern form style, the Radio & Checkbox Border Width, Border Color and Color options had no effect
+*	Security Fix: Instagram Feed - Image URLs, links and captions received from Instagram are now escaped before they are output
+*	Security Fix: Posts - Protected meta keys can no longer be read by the post date Custom Meta Key option
+*	Security Fix: Progress Bar - Improved code security in the gradient colors
+*	Security Fix: Display Conditions - Fixed a security issue
 
 = 3.1.4 - October 30, 2026 =
 *	Enhancement: Tested compatibility with Elementor 4.4.0

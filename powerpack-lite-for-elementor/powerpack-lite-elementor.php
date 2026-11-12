@@ -3,12 +3,14 @@
  * Plugin Name: PowerPack Lite for Elementor
  * Plugin URI: https://powerpackelements.com
  * Description: Extend Elementor Page Builder with 40+ Creative Widgets and exciting extensions.
- * Version: 3.1.4
+ * Version: 3.2.0
  * Author: PowerPack Addons Team - IdeaBox Creations
  * Author URI: http://ideabox.io/
  * License: GNU General Public License v2.0
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: powerpack-lite-for-elementor
+ * Requires at least: 6.8
+ * Requires PHP: 7.4
  * Elementor tested up to: 4.4.0
  * Elementor Pro tested up to: 4.4.0
  */
@@ -50,7 +52,7 @@ foreach ( $powerpack_lite_active_plugins as $powerpack_lite_active_plugin ) {
 
 unset( $powerpack_lite_active_plugins, $powerpack_lite_active_plugin );
 
-define( 'POWERPACK_ELEMENTS_LITE_VER', '3.1.4' );
+define( 'POWERPACK_ELEMENTS_LITE_VER', '3.2.0' );
 define( 'POWERPACK_ELEMENTS_LITE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'POWERPACK_ELEMENTS_LITE_BASE', plugin_basename( __FILE__ ) );
 define( 'POWERPACK_ELEMENTS_LITE_URL', plugins_url( '/', __FILE__ ) );
@@ -68,6 +70,15 @@ require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-settings-registry.
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-settings-rest-controller.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-rollback.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-widgets-notice.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rules.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rest.php';
+
+if ( is_admin() ) {
+	require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-admin.php';
+}
+
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-header-footer.php';
 
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'plugin.php';
 if ( did_action( 'elementor/loaded' ) ) {
@@ -226,7 +237,7 @@ function powerpack_elements_lite_init() {
  */
 function powerpack_elements_lite_add_plugin_page_settings_link( $links ) {
 
-	$settings_url = admin_url( 'admin.php?page=powerpack-settings' );
+	$settings_url = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_page_url( 'extensions' );
 
 	$links[] = sprintf(
 		'<a href="%1$s">%2$s</a>',
