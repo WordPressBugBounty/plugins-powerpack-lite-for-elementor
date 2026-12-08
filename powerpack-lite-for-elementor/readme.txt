@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, elementor templates, form 
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -283,6 +283,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 3.2.3 - December 7, 2026 =
+* Fix: Carousels - With a custom Slider Speed, slides that came into view after the first set could not be hovered or clicked (for example, Team Member Carousel did not show the description on hover), and the slide change was not animated
+* Security Fix: Advanced Accordion, Custom Cursor, Wrapper Link - Improved code security
 
 = 3.2.2 - November 26, 2026 =
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Team Member Image Width fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
