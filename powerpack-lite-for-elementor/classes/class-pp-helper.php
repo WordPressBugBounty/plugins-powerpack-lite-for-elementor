@@ -435,6 +435,34 @@ class PP_Helper {
 	}
 
 	/**
+	 * Check if Elementor edit mode is active.
+	 *
+	 * @since 3.3.0
+	 * @access public
+	 *
+	 * @param int $post_id Optional. Post ID. Default is 'null', the current post ID.
+	 *
+	 * @return bool Whether the edit mode is active.
+	 */
+	public static function is_edit_mode( $post_id = null ) {
+		return (bool) self::elementor()->editor->is_edit_mode( $post_id );
+	}
+
+	/**
+	 * Check if Elementor preview mode (the editor's iframe) is active.
+	 *
+	 * @since 3.3.0
+	 * @access public
+	 *
+	 * @param int $post_id Optional. Post ID. Default is 0, the current post ID.
+	 *
+	 * @return bool Whether the preview mode is active.
+	 */
+	public static function is_preview_mode( $post_id = 0 ) {
+		return (bool) self::elementor()->preview->is_preview_mode( $post_id );
+	}
+
+	/**
 	 * Check if script debug is enabled.
 	 *
 	 * @since 2.1.0
@@ -534,6 +562,37 @@ class PP_Helper {
 			if ( ! empty( $wpf_forms ) && ! is_wp_error( $wpf_forms ) ) {
 				foreach ( $wpf_forms as $form ) {
 					$contact_forms[ $form->ID ] = $form->post_title;
+				}
+			}
+		}
+
+		// Forminator Forms
+		if ( 'Forminator_Forms' == $plugin && ( class_exists( 'Forminator_API' ) || class_exists( 'Forminator' ) || defined( 'FORMINATOR_VERSION' ) ) ) {
+			if ( class_exists( 'Forminator_API' ) ) {
+				$forminator_forms = \Forminator_API::get_forms( null, 1, 999, 'publish' );
+				if ( ! empty( $forminator_forms ) && ! is_wp_error( $forminator_forms ) ) {
+					foreach ( $forminator_forms as $form ) {
+						$form_name = ! empty( $form->name ) ? $form->name : '';
+						if ( isset( $form->settings['formName'] ) && ! empty( $form->settings['formName'] ) ) {
+							$form_name = $form->settings['formName'];
+						}
+						/* translators: %d: Forminator form ID. */
+						$contact_forms[ $form->id ] = ! empty( $form_name ) ? $form_name : sprintf( esc_html__( 'Form #%d', 'powerpack-lite-for-elementor' ), $form->id );
+					}
+				}
+			}
+
+			if ( empty( $contact_forms ) && function_exists( 'get_posts' ) ) {
+				$forms_query = get_posts( [
+					'post_type'      => 'forminator_forms',
+					'posts_per_page' => -1,
+					'post_status'    => 'publish',
+				] );
+				if ( ! empty( $forms_query ) && ! is_wp_error( $forms_query ) ) {
+					foreach ( $forms_query as $form ) {
+						/* translators: %d: Forminator form ID. */
+						$contact_forms[ $form->ID ] = ! empty( $form->post_title ) ? $form->post_title : sprintf( esc_html__( 'Form #%d', 'powerpack-lite-for-elementor' ), $form->ID );
+					}
 				}
 			}
 		}
@@ -919,6 +978,69 @@ class PP_Helper {
 		}
 
 		return $status;
+	}
+
+	/**
+	 * Escape image markup without losing the responsive-image attributes.
+	 *
+	 * wp_kses_post() strips srcset, sizes and decoding from the markup
+	 * wp_get_attachment_image() returns. In page content core puts them back
+	 * (wp_filter_content_tags() runs on the_content after Elementor), but theme
+	 * builder templates, Loop items and AJAX renders never pass through
+	 * the_content, so there the image loses its responsive sources for good.
+	 *
+	 * The allowlist is the one Elementor's
+	 * Group_Control_Image_Size::print_attachment_image_html() uses, the post
+	 * allowlist extended through the same filter, so a site that extends
+	 * Elementor's image tags gets the same result here. On top of it go decoding
+	 * and fetchpriority, which core also adds and Elementor's list leaves out.
+	 * Unlike Elementor's helper this returns the markup, for callers that wrap
+	 * the image in a link first.
+	 *
+	 * @since 3.3.0
+	 * @access public
+	 *
+	 * @param string $html Image markup, e.g. from Group_Control_Image_Size::get_attachment_image_html().
+	 * @return string Escaped markup.
+	 */
+	public static function kses_image( $html ) {
+		$image_tags = [
+			'img' => [
+				'srcset' => true,
+				'sizes'  => true,
+			],
+		];
+
+		/** This filter is documented in elementor/includes/utils.php (Utils::print_wp_kses_extended()). */
+		$image_tags = apply_filters( 'elementor/extended_allowed_html_tags/image', $image_tags ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Elementor's own filter.
+
+		$allowed_html = array_replace_recursive( wp_kses_allowed_html( 'post' ), $image_tags );
+
+		$allowed_html['img']['decoding']      = true;
+		$allowed_html['img']['fetchpriority'] = true;
+
+		return wp_kses( $html, $allowed_html );
+	}
+
+	/**
+	 * Accessible label for one slide, for widgets that print it in PHP.
+	 *
+	 * Built from the msgid Swiper's a11y module is given ('slideLabel' in
+	 * get_carousel_a11y_strings()), so a slide reads the same before and after
+	 * the carousel initialises and translators only see the string once.
+	 *
+	 * The return value is not escaped, so escape it at the point of output.
+	 *
+	 * @since 3.3.0
+	 * @access public
+	 *
+	 * @param int $index Position of the slide, counted from 1.
+	 * @param int $total Number of slides.
+	 * @return string
+	 */
+	public static function get_slide_label( $index, $total ) {
+		/* translators: the {{index}} and {{slidesLength}} placeholders are replaced by Swiper */
+		return str_replace( [ '{{index}}', '{{slidesLength}}' ], [ $index, $total ], __( 'Slide {{index}} of {{slidesLength}}', 'powerpack-lite-for-elementor' ) );
 	}
 
 	/**

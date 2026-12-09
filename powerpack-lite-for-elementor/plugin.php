@@ -86,6 +86,22 @@ class PowerpackLitePlugin {
 			return;
 		}
 
+		static $class_map = [
+			'PowerpackElementsLite\\Extensions\\Contracts\\Atomic_Extension_Interface'        => 'extensions/_shared/contracts/interface-atomic-extension.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Atomic_Bridge'                       => 'extensions/_shared/atomic/class-atomic-bridge.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Controls\\PP_Atomic_Color_Control'   => 'extensions/_shared/atomic/controls/class-pp-atomic-color-control.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Controls\\PP_Atomic_UI_Control'      => 'extensions/_shared/atomic/controls/class-pp-atomic-ui-control.php',
+			'PowerpackElementsLite\\Extensions\\Display_Conditions\\Key_Value_Array_Prop_Type' => 'extensions/display-conditions/class-key-value-array-prop-type.php',
+		];
+
+		if ( isset( $class_map[ $class ] ) ) {
+			$mapped = POWERPACK_ELEMENTS_LITE_PATH . $class_map[ $class ];
+			if ( is_readable( $mapped ) ) {
+				include $mapped;
+				return;
+			}
+		}
+
 		$filename = strtolower(
 			preg_replace(
 				[ '/^' . __NAMESPACE__ . '\\\/', '/([a-z])([A-Z])/', '/_/', '/\\\/' ],
@@ -432,6 +448,27 @@ class PowerpackLitePlugin {
 			true
 		);
 
+		wp_register_script(
+			'pp-forminator-forms',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-forminator-forms' . $suffix . '.js',
+			array(
+				'jquery',
+			),
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'pp-forminator-forms',
+			'ppForminatorFormsScript',
+			[
+				'form_has_errors' => esc_html__( 'The form has errors. Please review the highlighted fields.', 'powerpack-lite-for-elementor' ),
+				'submitting'      => esc_html__( 'Submitting form, please wait.', 'powerpack-lite-for-elementor' ),
+				/* translators: 1: current page number, 2: total number of pages */
+				'page_status'     => esc_html__( 'Step %1$s of %2$s', 'powerpack-lite-for-elementor' ),
+			]
+		);
+
 		// Event Calendar widget. FullCalendar 6 injects its own CSS from the
 		// bundle, so it is registered as a script only.
 		wp_register_script(
@@ -594,6 +631,24 @@ class PowerpackLitePlugin {
 		);
 
 		wp_register_script(
+			'pp-testimonials',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-testimonials' . $suffix . '.js',
+			[
+				'jquery',
+			],
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'pp-testimonials',
+			'ppTestimonialsScript',
+			[
+				'i18n' => PP_Helper::get_carousel_a11y_strings(),
+			]
+		);
+
+		wp_register_script(
 			'twitter-widgets',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'twitter-widgets' . $suffix . '.js',
 			[
@@ -638,12 +693,23 @@ class PowerpackLitePlugin {
 		);
 
 		wp_register_script(
+			'pp-atomic-bridge',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-atomic-bridge' . $suffix . '.js',
+			array(
+				'jquery',
+			),
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_register_script(
 			'pp-animated-gradient-bg',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-gradient-bg-animation' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
-			'1.0.0',
+			POWERPACK_ELEMENTS_LITE_VER,
 			true
 		);
 
@@ -652,6 +718,7 @@ class PowerpackLitePlugin {
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-custom-cursor' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
@@ -662,6 +729,7 @@ class PowerpackLitePlugin {
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-wrapper-link' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
@@ -714,31 +782,6 @@ class PowerpackLitePlugin {
 	}
 
 	/**
-	 * Enqueue frontend scripts
-	 *
-	 * @since 1.3.3
-	 *
-	 * @access public
-	 */
-	public function enqueue_frontend_scripts() {
-		$settings = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_settings();
-		$suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
-		$path = ( PP_Helper::is_script_debug() ) ? 'assets/js/' : 'assets/js/min/';
-
-		if ( \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-			wp_enqueue_script(
-				'powerpack-upgrade',
-				POWERPACK_ELEMENTS_LITE_URL . $path . 'editor-panel-upgrade' . $suffix . '.js',
-				array(
-					'jquery',
-				),
-				POWERPACK_ELEMENTS_LITE_VER,
-				true
-			);
-		}
-	}
-
-	/**
 	 * Enqueue editor styles
 	 *
 	 * @since 1.3.3
@@ -777,6 +820,31 @@ class PowerpackLitePlugin {
 			],
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
+		);
+
+		$suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
+		$path   = ( PP_Helper::is_script_debug() ) ? 'assets/js/' : 'assets/js/min/';
+
+		// The upgrade popup for the locked PowerPack Pro widgets in the panel.
+		wp_enqueue_script(
+			'powerpack-upgrade',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'editor-panel-upgrade' . $suffix . '.js',
+			[],
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'powerpack-upgrade',
+			'ppUpgradePromotion',
+			[
+				/* translators: %s: widget name. */
+				'title'   => __( '%s Widget', 'powerpack-lite-for-elementor' ),
+				/* translators: %s: widget name. */
+				'content' => __( '%s is a PowerPack Pro widget. Upgrade to PowerPack Pro to use it, along with every other Pro widget and extension.', 'powerpack-lite-for-elementor' ),
+				'button'  => __( 'Upgrade to PowerPack Pro', 'powerpack-lite-for-elementor' ),
+				'url'     => 'https://powerpackelements.com/upgrade/?utm_medium=pp-elements-lite&utm_source=pp-editor-icons&utm_campaign=pp-pro-upgrade',
+			]
 		);
 	}
 
@@ -830,6 +898,10 @@ class PowerpackLitePlugin {
 	}
 
 	public function elementor_init() {
+		// Elementor 4 styles for templates embedded by PowerPack widgets.
+		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-atomic-template-styles.php';
+		Classes\PP_Atomic_Template_Styles::init();
+
 		$this->modules_manager = new Modules_Manager();
 		$this->_extensions_manager = new Extensions_Manager();
 	}
@@ -848,6 +920,20 @@ class PowerpackLitePlugin {
 			'powerpack-elements', // This is the name of your addon's category and will be used to group your widgets/elements in the Edit sidebar pane!
 			array(
 				'title' => __( 'PowerPack Elements', 'powerpack-lite-for-elementor' ), // The title of your modules category - keep it simple and short!
+				'icon'  => 'font',
+			),
+			1
+		);
+
+		/*
+		 * Widgets that show the current post, archive or site, such as Post
+		 * Title. Grouped so they are found together when building a Site
+		 * Builder template, though they work on any page.
+		 */
+		$manager->add_category(
+			'powerpack-theme-elements',
+			array(
+				'title' => __( 'PowerPack - Site Builder', 'powerpack-lite-for-elementor' ),
 				'icon'  => 'font',
 			),
 			1
@@ -887,7 +973,6 @@ class PowerpackLitePlugin {
 
 		add_action( 'elementor/preview/enqueue_styles', [ $this, 'enqueue_editor_preview_styles' ] );
 
-		add_action( 'elementor/frontend/after_register_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 		add_action( 'elementor/frontend/after_enqueue_styles', [ $this, 'enqueue_frontend_styles' ] );
 
 		add_filter( 'elementor/editor/localize_settings', [ $this, 'get_promotion_widgets' ] );

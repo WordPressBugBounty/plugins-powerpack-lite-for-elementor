@@ -3,7 +3,7 @@
  * Plugin Name: PowerPack Lite for Elementor
  * Plugin URI: https://powerpackelements.com
  * Description: Extend Elementor Page Builder with 40+ Creative Widgets and exciting extensions.
- * Version: 3.2.3
+ * Version: 3.3.0
  * Author: PowerPack Addons Team - IdeaBox Creations
  * Author URI: http://ideabox.io/
  * License: GNU General Public License v2.0
@@ -52,7 +52,7 @@ foreach ( $powerpack_lite_active_plugins as $powerpack_lite_active_plugin ) {
 
 unset( $powerpack_lite_active_plugins, $powerpack_lite_active_plugin );
 
-define( 'POWERPACK_ELEMENTS_LITE_VER', '3.2.3' );
+define( 'POWERPACK_ELEMENTS_LITE_VER', '3.3.0' );
 define( 'POWERPACK_ELEMENTS_LITE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'POWERPACK_ELEMENTS_LITE_BASE', plugin_basename( __FILE__ ) );
 define( 'POWERPACK_ELEMENTS_LITE_URL', plugins_url( '/', __FILE__ ) );
@@ -73,6 +73,8 @@ require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-widgets-notice.php
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rules.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rest.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-render.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-content-preview.php';
 
 if ( is_admin() ) {
 	require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-admin.php';

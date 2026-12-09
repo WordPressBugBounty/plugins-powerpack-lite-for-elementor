@@ -23,6 +23,7 @@ class Modules_Manager {
 			'countdown',
 			'flipbox',
 			'formidable-forms',
+			'forminator-forms',
 			'fluent-forms',
 			'gravity-forms',
 			'ninja-forms',
@@ -51,7 +52,10 @@ class Modules_Manager {
 			'scroll-image',
 			'slide-menu',
 			'team-member',
+			'testimonials',
 			'twitter',
+			'woocommerce',
+			'theme-elements',
 			'query-control',
 			'display-conditions',
 		];
